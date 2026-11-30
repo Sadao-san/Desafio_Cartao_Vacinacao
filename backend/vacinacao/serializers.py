@@ -91,5 +91,5 @@ class VacinacaoSerializer(serializers.ModelSerializer):
         return value
 
 class CartaoVacinacaoSerializer(serializers.Serializer):
-    usuario = UsuarioSerializer(read_only = True)
-    vacinacoes = VacinacaoSerializer(many = True, read_only = True)
+    usuario = UsuarioSerializer(read_only=True)
+    vacinacoes = VacinacaoSerializer(many=True, read_only=True)
