@@ -22,6 +22,8 @@ class Vacinacao(models.Model):
     dose = models.CharField(max_length=20, choices=Dose.choices)
 
     class Meta:
+        verbose_name = 'Vacinação'
+        verbose_name_plural = 'Vacinações'
         constraints = (
             models.UniqueConstraint(
                 fields=['usuario', 'vacina', 'dose'],
