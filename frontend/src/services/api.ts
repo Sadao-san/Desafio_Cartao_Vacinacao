@@ -11,6 +11,37 @@ export const api = axios.create({
   baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000/api',
 })
 
+const TOKEN_KEY = 'vacinacao_access_token'
+
+api.interceptors.request.use((config) => {
+  const token = localStorage.getItem(TOKEN_KEY)
+  if (token) {
+    config.headers.Authorization = `Bearer ${token}`
+  }
+  return config
+})
+
+export function estaAutenticado(): boolean {
+  return Boolean(localStorage.getItem(TOKEN_KEY))
+}
+
+export async function login(username: string, password: string): Promise<void> {
+  const { data } = await api.post<{ access: string; refresh: string }>('/auth/token/', {
+    username,
+    password,
+  })
+  localStorage.setItem(TOKEN_KEY, data.access)
+}
+
+export async function registrarConta(username: string, password: string): Promise<void> {
+  await api.post('/auth/register/', { username, password })
+  await login(username, password)
+}
+
+export function logout(): void {
+  localStorage.removeItem(TOKEN_KEY)
+}
+
 // Vacinas
 export async function listarVacinas(): Promise<Vacina[]> {
   const { data } = await api.get<Vacina[]>('/vacinas/')

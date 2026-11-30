@@ -1,6 +1,7 @@
 import uuid
 
 from django.db import models
+
 from usuario.models import Usuario
 from vacina.models import Vacina
 
