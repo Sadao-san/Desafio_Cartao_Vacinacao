@@ -30,6 +30,7 @@ class VacinacaoSerializer(serializers.ModelSerializer):
             'dose_display',
         )
         read_only_fields = ('id',)
+        validators = ()
 
     def validate(self, attrs: dict[str, Any]) -> dict[str, Any]:
         # instance para evitar confusao de type
