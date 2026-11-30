@@ -2,6 +2,7 @@ from django.contrib import admin
 from django.urls import include, path
 from drf_spectacular.views import SpectacularAPIView, SpectacularSwaggerView
 from rest_framework.routers import DefaultRouter
+
 from usuario.views import UsuarioViewSet
 from vacina.views import VacinaViewSet
 from vacinacao.views import VacinacaoViewSet
