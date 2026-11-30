@@ -91,6 +91,7 @@ export default function App() {
 
         <section className="coluna-direita">
           <CartaoVacinacaoSection
+            key={usuarioSelecionadoId ?? 'none'}
             cartao={cartao}
             carregando={carregandoCartao}
             vacinas={vacinas}
