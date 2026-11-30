@@ -145,4 +145,11 @@ CORS_ALLOWED_ORIGINS = [
 
 REST_FRAMEWORK = {
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_AUTHENTICATION_CLASSES': [],
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'API Cartão de Vacinação',
+    'DESCRIPTION': 'API REST para gerenciamento de pessoas, vacinas e cartões de vacinação.',
+    'VERSION': '1.0.0',
 }
