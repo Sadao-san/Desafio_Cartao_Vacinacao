@@ -1,3 +1,9 @@
-from django.shortcuts import render
+from rest_framework import viewsets
 
-# Create your views here.
+from vacina.models import Vacina
+from vacina.serializers import VacinaSerializer
+
+
+class VacinaViewSet(viewsets.ModelViewSet):
+    queryset = Vacina.objects.all().order_by('nome')
+    serializer_class = VacinaSerializer
