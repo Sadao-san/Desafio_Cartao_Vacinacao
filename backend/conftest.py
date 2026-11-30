@@ -7,6 +7,7 @@ nos arquivos tests.py
 from typing import Any, Protocol
 
 import pytest
+from django.contrib.auth.models import User
 from rest_framework.test import APIClient
 
 
@@ -31,5 +32,13 @@ class TypedAPIClient(APIClient):
 
 
 @pytest.fixture
-def api_client() -> TypedAPIClient:
+def anon_client() -> TypedAPIClient:
     return TypedAPIClient()
+
+
+@pytest.fixture
+def api_client(db: Any) -> TypedAPIClient:
+    user = User.objects.create_user(username='testuser', password='testpassword123')
+    client = TypedAPIClient()
+    client.force_authenticate(user=user)
+    return client
