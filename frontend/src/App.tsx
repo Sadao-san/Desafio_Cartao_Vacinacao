@@ -43,18 +43,35 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    Promise.all([carregarVacinas(), carregarUsuarios()]).catch((err) => {
-      setErroGeral(extrairMensagemErro(err))
-    })
-  }, [carregarVacinas, carregarUsuarios])
+    let ativo = true
 
-  useEffect(() => {
-    if (!usuarioSelecionadoId) {
-      setCartao(null)
-      return
+    async function carregarDadosIniciais() {
+      try {
+        const [listaVacinas, listaUsuarios] = await Promise.all([
+          listarVacinas(),
+          listarUsuarios(),
+        ])
+        if (ativo) {
+          setVacinas(listaVacinas)
+          setUsuarios(listaUsuarios)
+        }
+      } catch (err) {
+        if (ativo) {
+          setErroGeral(extrairMensagemErro(err))
+        }
+      }
     }
-    void carregarCartao(usuarioSelecionadoId)
-  }, [usuarioSelecionadoId, carregarCartao])
+
+    void carregarDadosIniciais()
+    return () => {
+      ativo = false
+    }
+  }, [])
+
+  function handleSelecionarUsuario(id: string) {
+    setUsuarioSelecionadoId(id)
+    void carregarCartao(id)
+  }
 
   return (
     <div className="container">
@@ -70,11 +87,12 @@ export default function App() {
           <UsuariosSection
             usuarios={usuarios}
             usuarioSelecionadoId={usuarioSelecionadoId}
-            onSelecionar={setUsuarioSelecionadoId}
+            onSelecionar={handleSelecionarUsuario}
             onAtualizar={carregarUsuarios}
             onUsuarioExcluido={(id) => {
               if (usuarioSelecionadoId === id) {
                 setUsuarioSelecionadoId(null)
+                setCartao(null)
               }
             }}
           />
