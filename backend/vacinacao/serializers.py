@@ -1,11 +1,11 @@
 from datetime import date
 from typing import Any
 
+from django.utils import timezone
 from rest_framework import serializers
 
 from usuario.serializers import UsuarioSerializer
 from vacinacao.models import Dose, Vacinacao
-
 
 PRE_REQUISITO_DOSE: dict[Dose, Dose] = {
     Dose.SEGUNDA_DOSE: Dose.PRIMEIRA_DOSE,
@@ -84,7 +84,7 @@ class VacinacaoSerializer(serializers.ModelSerializer):
 
     def validate_data_aplicacao(self, value) -> date:
         # Verificar se a data de aplicação está a frente da data de hoje
-        if value > date.today():
+        if value > timezone.localdate():
             raise serializers.ValidationError(
                 'A data de aplicação não pode ser depois da data de hoje.'
                 )

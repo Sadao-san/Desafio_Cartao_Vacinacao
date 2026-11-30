@@ -28,3 +28,8 @@ dev = [
     "pytest-django>=4.14.0",
     "ruff>=0.17.6",
 ]
+[tool.ruff]
+exclude = ["*/migrations/*"]
+
+[tool.ruff.lint]
+ignore = ["RUF012"]
