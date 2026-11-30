@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'drf_spectacular',
     'vacinacao',
     'vacina',
+    'usuario',
 ]
 
 MIDDLEWARE = [
