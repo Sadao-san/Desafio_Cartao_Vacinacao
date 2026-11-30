@@ -1,0 +1,19 @@
+#/BACKEND
+.venv
+__pycache__
+.pytest_cache/
+.ruff_cache/
+*.pyc
+db.sqlite3
+
+#/FRONTEND
+node_modules
+dist
+.env
+.DS_Store
+.vscode
+
+#ROOT
+/Cartão de Vacinação.md
+/package.json
+/package-lock.json
